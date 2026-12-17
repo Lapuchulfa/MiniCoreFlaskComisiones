@@ -5,6 +5,7 @@ Aplicación web en Flask que calcula la comisión de cada vendedor según sus ve
 <h2>Demo</h2>
 https://minicoreflaskcomisiones.onrender.com/
 <h2>Video ejecución</h2>
+https://youtu.be/4bqYP62NzD4
 
 ## Funcionalidad principal (mini-core)
 
