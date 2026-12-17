@@ -6,7 +6,7 @@ from controllers.venta_controller import venta_model_bp
 from controllers.comision_controller import comision_model_bp
 from controllers.regla_controller import regla_model_bp
 
-
+#inicio app
 app= Flask(__name__, template_folder="views")
 app.secret_key = config.SECRET_KEY
 

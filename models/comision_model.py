@@ -3,7 +3,7 @@ from decimal import Decimal
 
 def calcular(monto_venta, porcentaje_fraccion):
     return (Decimal(monto_venta) * Decimal(porcentaje_fraccion)).quantize(Decimal("0.01"))
-
+# funcion
 def crear(venta_id, porcentaje_aplicado, monto_comision):
     conexion = obtener_conexion()
     cursor = conexion.cursor()

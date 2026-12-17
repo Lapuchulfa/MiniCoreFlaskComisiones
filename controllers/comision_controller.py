@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from models import comision_model
 
 comision_model_bp = Blueprint("comision_model", __name__, url_prefix="/comisiones")
-
+#lol
 @comision_model_bp.route("/")
 def listar():
     estado = request.args.get("estado")
