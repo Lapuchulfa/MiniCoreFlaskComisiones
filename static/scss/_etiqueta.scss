@@ -1,0 +1,21 @@
+@use "variables" as *;
+
+@mixin color-etiqueta($color) {
+    background: rgba($color, 0.12);
+    color: $color;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: $radio;
+    font-size: 0.875rem;
+
+    &--pendiente {
+        @include color-etiqueta($color-aviso);
+    }
+
+    &--pagada {
+        @include color-etiqueta($color-exito);
+    }
+}

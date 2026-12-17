@@ -1,0 +1,15 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.pagina {
+    margin: 0;
+    background: $color-fondo;
+    color: $color-texto;
+    font-family: $fuente;
+    line-height: 1.5;
+
+    &__contenido {
+        @include contenedor;
+        padding-block: 1.5rem 3rem;
+    }
+}

@@ -1,0 +1,24 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.boton {
+    @include foco;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: $radio;
+    background: $color-primario;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+        background: color.adjust($color-primario, $lightness: -8%);
+    }
+
+    &--pequeno {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.875rem;
+    }
+}

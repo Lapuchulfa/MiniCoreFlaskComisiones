@@ -1,0 +1,15 @@
+@use "variables" as *;
+
+@mixin contenedor {
+    width: 100%;
+    max-width: $ancho-maximo;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+@mixin foco($color: $color-primario) {
+    &:focus-visible {
+        outline: 2px solid $color;
+        outline-offset: 2px;
+    }
+}

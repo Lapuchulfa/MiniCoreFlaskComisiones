@@ -1,0 +1,251 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.pagina {
+  margin: 0;
+  background: #ffffff;
+  color: #212529;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+.pagina__contenido {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-block: 1.5rem 3rem;
+}
+
+.navegacion {
+  background: #14284b;
+}
+.navegacion__contenedor {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  padding-block: 0.5rem;
+}
+.navegacion__marca:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.navegacion__marca {
+  color: #fff;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.navegacion__menu {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  list-style: none;
+}
+.navegacion__enlace:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.navegacion__enlace {
+  display: block;
+  padding: 0.5rem 0;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+.navegacion__enlace:hover, .navegacion__enlace--activo {
+  color: #fff;
+}
+.navegacion__enlace--activo {
+  font-weight: 600;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.encabezado__titulo {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.alerta {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(20, 108, 67, 0.3);
+  border-radius: 6px;
+  background: rgba(20, 108, 67, 0.1);
+  color: #146c43;
+}
+
+.boton:focus-visible {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1f5fbf;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover {
+  background: rgb(9.9226285109%, 30.4080551139%, 61.1361950185%);
+}
+.boton--pequeno {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.enlace:focus-visible {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
+.enlace {
+  color: #1f5fbf;
+}
+.enlace:hover {
+  text-decoration: none;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+.etiqueta--pendiente {
+  background: rgba(122, 82, 0, 0.12);
+  color: #7a5200;
+}
+.etiqueta--pagada {
+  background: rgba(20, 108, 67, 0.12);
+  color: #146c43;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.filtros__enlace:focus-visible {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
+.filtros__enlace {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #d5d9de;
+  border-radius: 6px;
+  color: #212529;
+  text-decoration: none;
+}
+.filtros__enlace:hover {
+  background: #f4f5f7;
+}
+.filtros__enlace--activo, .filtros__enlace--activo:hover {
+  border-color: #14284b;
+  background: #14284b;
+  color: #fff;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  max-width: 480px;
+}
+.formulario__campo {
+  display: grid;
+  gap: 0.35rem;
+}
+.formulario__etiqueta {
+  font-weight: 500;
+}
+.formulario__control:focus-visible {
+  outline: 2px solid #1f5fbf;
+  outline-offset: 2px;
+}
+.formulario__control {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d5d9de;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #212529;
+}
+.formulario__boton {
+  justify-self: start;
+}
+.formulario--en-linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  max-width: none;
+  margin-bottom: 1.5rem;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla__cabecera {
+  background: #14284b;
+  color: #fff;
+}
+.tabla__titulo, .tabla__celda {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+.tabla__titulo {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tabla__cuerpo .tabla__fila {
+  border-bottom: 1px solid #d5d9de;
+}
+.tabla__cuerpo .tabla__fila:nth-child(odd) {
+  background: #f4f5f7;
+}
+.tabla__cuerpo .tabla__fila:hover {
+  background: rgba(31, 95, 191, 0.08);
+}
+.tabla__celda {
+  font-variant-numeric: tabular-nums;
+}
+.tabla__celda--vacia {
+  padding-block: 1.5rem;
+  color: #5c636a;
+  text-align: center;
+}
+
+/*# sourceMappingURL=main.css.map */

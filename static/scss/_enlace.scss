@@ -1,0 +1,11 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.enlace {
+    @include foco;
+    color: $color-primario;
+
+    &:hover {
+        text-decoration: none;
+    }
+}

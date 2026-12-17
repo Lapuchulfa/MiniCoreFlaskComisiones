@@ -1,22 +1,30 @@
 {% extends "base.html" %}
 {% block title %}Registrar venta{% endblock %}
 {% block content %}
-    <h1>Registrar venta</h1>
+    <div class="encabezado">
+        <h1 class="encabezado__titulo">Registrar venta</h1>
+    </div>
 
     <form method="POST" class="formulario">
-        <label for="vendedor_id">Vendedor</label>
-        <select id="vendedor_id" name="vendedor_id" required>
-            {% for v in vendedores %}
-            <option value="{{ v.id }}">{{ v.nombre }} {{ v.apellido }}</option>
-            {% endfor %}
-        </select>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="vendedor_id">Vendedor</label>
+            <select class="formulario__control" id="vendedor_id" name="vendedor_id" required>
+                {% for v in vendedores %}
+                <option value="{{ v.id }}">{{ v.nombre }} {{ v.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
 
-        <label for="descripcion">Descripción</label>
-        <input type="text" id="descripcion" name="descripcion" required>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="descripcion">Descripción</label>
+            <input class="formulario__control" type="text" id="descripcion" name="descripcion" required>
+        </div>
 
-        <label for="monto">Monto</label>
-        <input type="number" id="monto" name="monto" step="0.01" min="0" required>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="monto">Monto</label>
+            <input class="formulario__control" type="number" id="monto" name="monto" step="0.01" min="0" required>
+        </div>
 
-        <button type="submit" class="boton">Registrar</button>
+        <button type="submit" class="boton formulario__boton">Registrar</button>
     </form>
 {% endblock %}

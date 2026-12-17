@@ -1,0 +1,40 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.formulario {
+    display: grid;
+    gap: 1rem;
+    max-width: $ancho-formulario;
+
+    &__campo {
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    &__etiqueta {
+        font-weight: 500;
+    }
+
+    &__control {
+        @include foco;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid $color-borde;
+        border-radius: $radio;
+        background: $color-fondo;
+        color: $color-texto;
+    }
+
+    &__boton {
+        justify-self: start;
+    }
+
+    // Campos en una sola fila, para el filtro de fechas
+    &--en-linea {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        max-width: none;
+        margin-bottom: 1.5rem;
+    }
+}

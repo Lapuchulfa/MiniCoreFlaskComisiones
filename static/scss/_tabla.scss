@@ -1,0 +1,49 @@
+@use "variables" as *;
+
+// Permite desplazar la tabla en pantallas angostas
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+
+    &__cabecera {
+        background: $color-oscuro;
+        color: #fff;
+    }
+
+    &__titulo,
+    &__celda {
+        padding: 0.6rem 0.75rem;
+        text-align: left;
+    }
+
+    &__titulo {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    &__cuerpo &__fila {
+        border-bottom: 1px solid $color-borde;
+
+        &:nth-child(odd) {
+            background: $color-fondo-suave;
+        }
+
+        &:hover {
+            background: rgba($color-primario, 0.08);
+        }
+    }
+
+    &__celda {
+        font-variant-numeric: tabular-nums;
+
+        &--vacia {
+            padding-block: 1.5rem;
+            color: $color-texto-suave;
+            text-align: center;
+        }
+    }
+}

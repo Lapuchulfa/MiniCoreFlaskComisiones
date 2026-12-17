@@ -1,46 +1,50 @@
 {% extends "base.html" %}
 {% block title %}Comisiones{% endblock %}
 {% block content %}
-    <h1>Comisiones</h1>
-
-    <div class="filtros">
-        <a href="{{ url_for('comision_model.listar') }}" class="{{ 'activo' if not estado }}">Todas</a>
-        <a href="{{ url_for('comision_model.listar', estado='pendiente') }}"
-           class="{{ 'activo' if estado == 'pendiente' }}">Pendientes</a>
-        <a href="{{ url_for('comision_model.listar', estado='pagada') }}"
-           class="{{ 'activo' if estado == 'pagada' }}">Pagadas</a>
+    <div class="encabezado">
+        <h1 class="encabezado__titulo">Comisiones</h1>
     </div>
 
-    <table class="table table-striped table-hover align-middle">
-        <thead class="table-dark">
-            <tr>
-                <th>Venta</th>
-                <th>Vendedor</th>
-                <th>% Aplicado</th>
-                <th>Monto comisión</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for c in comisiones %}
-            <tr>
-                <td>{{ c.venta_descripcion }}</td>
-                <td>{{ c.vendedor_nombre }} {{ c.vendedor_apellido }}</td>
-                <td>{{ (c.porcentaje_aplicado * 100) | round(0, 'floor') | int }}%</td>
-                <td>${{ c.monto_comision }}</td>
-                <td>{{ c.estado }}</td>
-                <td>
-                    {% if c.estado == 'pendiente' %}
-                    <form action="{{ url_for('comision_model.pagar', comision_id=c.id) }}" method="POST">
-                        <button type="submit" class="boton-pequeno">Marcar pagada</button>
-                    </form>
-                    {% endif %}
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="6">No hay comisiones registradas.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="filtros">
+        <a href="{{ url_for('comision_model.listar') }}" class="filtros__enlace{{ ' filtros__enlace--activo' if not estado }}">Todas</a>
+        <a href="{{ url_for('comision_model.listar', estado='pendiente') }}"
+           class="filtros__enlace{{ ' filtros__enlace--activo' if estado == 'pendiente' }}">Pendientes</a>
+        <a href="{{ url_for('comision_model.listar', estado='pagada') }}"
+           class="filtros__enlace{{ ' filtros__enlace--activo' if estado == 'pagada' }}">Pagadas</a>
+    </div>
+
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead class="tabla__cabecera">
+                <tr class="tabla__fila">
+                    <th class="tabla__titulo" scope="col">Venta</th>
+                    <th class="tabla__titulo" scope="col">Vendedor</th>
+                    <th class="tabla__titulo" scope="col">% Aplicado</th>
+                    <th class="tabla__titulo" scope="col">Monto comisión</th>
+                    <th class="tabla__titulo" scope="col">Estado</th>
+                    <th class="tabla__titulo" scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="tabla__cuerpo">
+                {% for c in comisiones %}
+                <tr class="tabla__fila">
+                    <td class="tabla__celda">{{ c.venta_descripcion }}</td>
+                    <td class="tabla__celda">{{ c.vendedor_nombre }} {{ c.vendedor_apellido }}</td>
+                    <td class="tabla__celda">{{ (c.porcentaje_aplicado * 100) | round(0, 'floor') | int }}%</td>
+                    <td class="tabla__celda">${{ c.monto_comision }}</td>
+                    <td class="tabla__celda"><span class="etiqueta etiqueta--{{ c.estado }}">{{ c.estado }}</span></td>
+                    <td class="tabla__celda">
+                        {% if c.estado == 'pendiente' %}
+                        <form action="{{ url_for('comision_model.pagar', comision_id=c.id) }}" method="POST">
+                            <button type="submit" class="boton boton--pequeno">Marcar pagada</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr class="tabla__fila"><td class="tabla__celda tabla__celda--vacia" colspan="6">No hay comisiones registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

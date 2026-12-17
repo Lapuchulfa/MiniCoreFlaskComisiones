@@ -1,18 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Nuevo vendedor{% endblock %}
 {% block content %}
-    <h1>Nuevo vendedor</h1>
+    <div class="encabezado">
+        <h1 class="encabezado__titulo">Nuevo vendedor</h1>
+    </div>
 
     <form method="POST" class="formulario">
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="nombre">Nombre</label>
+            <input class="formulario__control" type="text" id="nombre" name="nombre" required>
+        </div>
 
-        <label for="apellido">Apellido</label>
-        <input type="text" id="apellido" name="apellido" required>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="apellido">Apellido</label>
+            <input class="formulario__control" type="text" id="apellido" name="apellido" required>
+        </div>
 
-        <label for="correo">Correo</label>
-        <input type="email" id="correo" name="correo" required>
+        <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="correo">Correo</label>
+            <input class="formulario__control" type="email" id="correo" name="correo" required>
+        </div>
 
-        <button type="submit" class="boton">Guardar</button>
+        <button type="submit" class="boton formulario__boton">Guardar</button>
     </form>
 {% endblock %}
