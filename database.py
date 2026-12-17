@@ -14,6 +14,6 @@ opciones = dict(
 # En la nube (Aiven) se usa SSL; en tu PC no
 if config.DB_HOST != "localhost":
     opciones["ssl_ca"] = os.path.join(os.path.dirname(__file__), "ca.pem")
-
+# funcion 
 def obtener_conexion():
     return mysql.connector.connect(**opciones)
